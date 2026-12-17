@@ -32,7 +32,9 @@ def _bg():
 
 def _logo(fetch, url, size):
     lg = fetch(url, s(size)) if (fetch and url) else None
-    return lg.convert("RGBA") if lg is not None else None
+    if lg is None: return None
+    lg = lg.convert("RGBA"); lg.putalpha(lg.split()[3].point(lambda v: 0 if v < 24 else v))   # drop ESPN's faint box
+    return lg
 
 
 def _white(lg):
